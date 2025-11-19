@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Saitama | Hero Portfolio</title>
+  <title>Daniel CHi | QSI Shooting Guard</title>
   <style>
-    /* ===== MODERN SAITAMA PORTFOLIO STYLES ===== */
+    /* ===== MODERN DANIEL CHI PORTFOLIO STYLES ===== */
     :root {
       --bg: #f9f9fb;
       --text: #2d2b3a;
       --accent: #ff4757;
+      --accent2: #4a90e2;
       --card-bg: #ffffff;
       --shadow: rgba(0, 0, 0, 0.1);
+      --gradient: linear-gradient(135deg, #4a90e2 0%, #ff4757 100%);
     }
 
     * {
@@ -25,26 +27,90 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
     }
 
+    /* ===== ANIMATED HEADER ===== */
     header {
       text-align: center;
       padding: 2rem 1rem;
-      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      background: var(--gradient);
       color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,128L48,144C96,160,192,192,288,186.7C384,181,480,139,576,138.7C672,139,768,181,864,197.3C960,213,1056,203,1152,186.7C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+      background-size: cover;
+      animation: wave 10s linear infinite;
+    }
+
+    @keyframes wave {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-30px); }
+      100% { transform: translateX(0); }
     }
 
     header h1 {
       font-size: 2.8rem;
       margin-bottom: 0.3rem;
       text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      position: relative;
     }
 
     header p {
       font-size: 1.2rem;
       opacity: 0.9;
+      position: relative;
     }
 
+    /* ===== FLOATING BALL ANIMATION ===== */
+    .floating-ball {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      animation: float 6s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .floating-ball:nth-child(1) {
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .floating-ball:nth-child(2) {
+      top: 60%;
+      right: 15%;
+      animation-delay: 1s;
+      width: 30px;
+      height: 30px;
+    }
+
+    .floating-ball:nth-child(3) {
+      bottom: 30%;
+      left: 20%;
+      animation-delay: 2s;
+      width: 25px;
+      height: 25px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+      100% { transform: translateY(0) rotate(360deg); }
+    }
+
+    /* ===== MAIN CONTENT ===== */
     main {
       padding: 2rem 1rem;
       max-width: 900px;
@@ -60,6 +126,13 @@
       overflow: hidden;
       gap: 1.5rem;
       padding: 1.5rem;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
     }
 
     @media (min-width: 600px) {
@@ -74,6 +147,8 @@
       width: 100%;
       max-width: 300px;
       margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
     }
 
     .image-carousel img {
@@ -82,6 +157,11 @@
       border-radius: 12px;
       box-shadow: 0 4px 12px var(--shadow);
       display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .image-carousel:hover img {
+      transform: scale(1.03);
     }
 
     .carousel-nav {
@@ -92,18 +172,18 @@
     }
 
     .carousel-nav button {
-      width: 0;
-      height: 0;
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-bottom: 8px solid #ccc;
-      background: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ccc;
+      border: none;
       cursor: pointer;
-      transition: border-bottom-color 0.3s ease;
+      transition: all 0.3s ease;
     }
 
     .carousel-nav button.active {
-      border-bottom-color: var(--accent);
+      background: var(--accent);
+      transform: scale(1.2);
     }
 
     /* ===== INFO SECTION ===== */
@@ -115,6 +195,18 @@
     .info h3 {
       margin: 1.2rem 0 0.6rem;
       color: var(--text);
+      position: relative;
+    }
+
+    .info h2::after, .info h3::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--gradient);
+      border-radius: 3px;
     }
 
     .info ul {
@@ -126,31 +218,83 @@
       padding: 0.4rem 0;
       padding-left: 1.5rem;
       position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .info ul li:hover {
+      transform: translateX(5px);
     }
 
     .info ul li::before {
-      content: "•";
-      color: var(--accent);
-      font-size: 1.4rem;
+      content: "🏀";
       position: absolute;
       left: 0;
-      top: -0.2rem;
+      top: 0.2rem;
     }
 
+    /* ===== STATS BAR ===== */
+    .stats {
+      margin-top: 1.5rem;
+    }
+
+    .stat {
+      margin-bottom: 1rem;
+    }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-bar {
+      height: 8px;
+      background: #eee;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      background: var(--gradient);
+      border-radius: 4px;
+      width: 0;
+      transition: width 1.5s ease-in-out;
+    }
+
+    /* ===== BUTTONS ===== */
     #contact-btn {
       margin-top: 1.2rem;
       padding: 0.6rem 1.4rem;
-      background-color: var(--accent);
+      background: var(--gradient);
       color: white;
       border: none;
       border-radius: 30px;
       font-size: 1rem;
       cursor: pointer;
       transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    #contact-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      z-index: -1;
+    }
+
+    #contact-btn:hover::before {
+      width: 100%;
     }
 
     #contact-btn:hover {
-      background-color: #e03a47;
       transform: translateY(-2px);
       box-shadow: 0 4px 8px rgba(255, 71, 87, 0.3);
     }
@@ -167,6 +311,7 @@
       background-color: rgba(0, 0, 0, 0.6);
       justify-content: center;
       align-items: center;
+      backdrop-filter: blur(5px);
     }
 
     .modal-content {
@@ -178,6 +323,7 @@
       text-align: center;
       position: relative;
       animation: popIn 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     }
 
     @keyframes popIn {
@@ -192,6 +338,7 @@
       font-size: 1.8rem;
       cursor: pointer;
       color: #888;
+      transition: color 0.3s ease;
     }
 
     #close-modal:hover {
@@ -206,13 +353,42 @@
       font-size: 0.9rem;
       border-top: 1px solid #eee;
       margin-top: 2rem;
+      position: relative;
+    }
+
+    /* ===== PULSING BADGE ===== */
+    .badge {
+      position: absolute;
+      top: -20px;
+      right: 20px;
+      background: var(--gradient);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* ===== GLOW EFFECT ===== */
+    .glow {
+      text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Saitama</h1>
-    <p>The Caped Baldy — Hero for Fun</p>
+    <div class="floating-ball"></div>
+    <div class="floating-ball"></div>
+    <div class="floating-ball"></div>
+    <h1>Daniel CHi</h1>
+    <p>QSI Starting Shooting Guard • Elite Scorer • Clutch Performer</p>
   </header>
 
   <main>
@@ -223,17 +399,59 @@
       </div>
       <div class="info">
         <h2>About Me</h2>
-        <p>I train every day: 100 push-ups, 100 sit-ups, 100 squats, and a 10km run. And I always end with... <strong>one punch!</strong></p>
+        <p>I'm a dedicated shooting guard with elite scoring ability, deadly from beyond the arc, and a relentless work ethic. My training regimen includes 500 shots daily, film study, and strength conditioning. When the game is on the line, I want the ball in my hands.</p>
 
-        <h3>My Powers</h3>
+        <h3>My Skills</h3>
         <ul>
-          <li>💪 Infinite Strength</li>
-          <li>⚡ Speed & Reflexes</li>
-          <li>😎 Baldness (Intimidation Level: MAX)</li>
-          <li>🛒 Grocery Sale Radar</li>
+          <li>🎯 Elite Three-Point Shooting</li>
+          <li>⚡ Lightning Quick Release</li>
+          <li>🏀 Advanced Ball Handling</li>
+          <li>🔒 Lockdown Perimeter Defense</li>
+          <li>🧠 High Basketball IQ</li>
+          <li>💪 Clutch Performance Under Pressure</li>
         </ul>
 
-        <button id="contact-btn">📧 Contact Me</button>
+        <div class="stats">
+          <h3>Player Stats</h3>
+          <div class="stat">
+            <div class="stat-label">
+              <span>3-Point Shooting</span>
+              <span>45%</span>
+            </div>
+            <div class="stat-bar">
+              <div class="stat-fill" data-width="90"></div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">
+              <span>Free Throw</span>
+              <span>88%</span>
+            </div>
+            <div class="stat-bar">
+              <div class="stat-fill" data-width="88"></div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">
+              <span>Defensive IQ</span>
+              <span>85%</span>
+            </div>
+            <div class="stat-bar">
+              <div class="stat-fill" data-width="85"></div>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">
+              <span>Clutch Performance</span>
+              <span>92%</span>
+            </div>
+            <div class="stat-bar">
+              <div class="stat-fill" data-width="92"></div>
+            </div>
+          </div>
+        </div>
+
+        <button id="contact-btn">📧 Contact For Recruitment</button>
       </div>
     </div>
   </main>
@@ -242,15 +460,103 @@
   <div id="contact-modal" class="modal">
     <div class="modal-content">
       <span id="close-modal">&times;</span>
-      <h2>Get in Touch</h2>
-      <p>📧 Email: saitama@hero.org</p>
-      <p>📱 Hero Hotline: +81-XXX-XXXX</p>
-      <p>📍 Based in: City Z, Japan</p>
+      <h2>Recruitment Contact</h2>
+      <p>📧 Email: daniel.chi@qsi-basketball.com</p>
+      <p>📱 Phone: +1 (555) 123-4567</p>
+      <p>📍 Based in: Queens, New York</p>
+      <p>🏀 Position: Shooting Guard</p>
+      <p class="glow">Available for NCAA Division I Programs</p>
     </div>
   </div>
 
   <footer>
-    <p>Made with ❤️ in WWW Bootcamp • 2025</p>
+    <div class="badge">PROSPECT</div>
+    <p>Made with ❤️ in QSI Basketball Academy • 2025</p>
   </footer>
+
+  <script>
+    // Image carousel functionality
+    const images = [
+      "https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1504450758481-7338eba7524a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=700&q=80",
+      "https://images.unsplash.com/photo-1519861155730-0b84f4e3b6ee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=700&q=80"
+    ];
+
+    let currentImageIndex = 0;
+    const heroImg = document.getElementById('hero-img');
+    const carouselNav = document.getElementById('carousel-nav');
+
+    // Create navigation dots
+    images.forEach((_, index) => {
+      const button = document.createElement('button');
+      button.classList.toggle('active', index === 0);
+      button.addEventListener('click', () => {
+        currentImageIndex = index;
+        updateCarousel();
+      });
+      carouselNav.appendChild(button);
+    });
+
+    function updateCarousel() {
+      heroImg.src = images[currentImageIndex];
+      
+      // Update active dot
+      document.querySelectorAll('.carousel-nav button').forEach((button, index) => {
+        button.classList.toggle('active', index === currentImageIndex);
+      });
+    }
+
+    // Auto-rotate images
+    setInterval(() => {
+      currentImageIndex = (currentImageIndex + 1) % images.length;
+      updateCarousel();
+    }, 4000);
+
+    // Modal functionality
+    const contactBtn = document.getElementById('contact-btn');
+    const modal = document.getElementById('contact-modal');
+    const closeModal = document.getElementById('close-modal');
+
+    contactBtn.addEventListener('click', () => {
+      modal.style.display = 'flex';
+    });
+
+    closeModal.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // Animate stats bars on page load
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.stat-fill').forEach(bar => {
+        const width = bar.getAttribute('data-width');
+        setTimeout(() => {
+          bar.style.width = `${width}%`;
+        }, 500);
+      });
+    });
+
+    // Add typing effect to header
+    const headerTitle = document.querySelector('header h1');
+    const originalText = headerTitle.textContent;
+    headerTitle.textContent = '';
+    let i = 0;
+    
+    function typeWriter() {
+      if (i < originalText.length) {
+        headerTitle.textContent += originalText.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
+      }
+    }
+    
+    // Start typing effect after a short delay
+    setTimeout(typeWriter, 500);
+  </script>
 </body>
 </html>
